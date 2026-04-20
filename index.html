@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Vote - Secure Online Voting</title>
+    <!-- Use Outfit Font for a modern, sleek appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="logo">
+            <span class="icon">🗳️</span>
+            <h1>Digital Vote</h1>
+        </div>
+        <div class="nav-links">
+            <button onclick="navigate('home')" class="nav-btn">Home</button>
+            <button onclick="navigate('admin')" class="nav-btn admin-btn">Admin Panel</button>
+        </div>
+    </nav>
+
+    <!-- Main Application Container -->
+    <main class="app-container">
+        
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home" class="view-section active glass-panel">
+            <div class="hero-content">
+                <h2>Your Voice, Your Power</h2>
+                <p>Welcome to the most secure, elegant, and fast Online Voting System.</p>
+                <div class="cta-group">
+                    <button class="btn btn-primary" onclick="navigate('register')">Register Now</button>
+                    <button class="btn btn-secondary" onclick="navigate('login')">Login to Vote</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= REGISTER SECTION ================= -->
+        <section id="register" class="view-section glass-panel">
+            <h2>Voter Registration</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter full name" required>
+                </div>
+                <div class="input-group">
+                    <label>Voter ID</label>
+                    <input type="text" id="regId" placeholder="e.g., V101" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="regPass" placeholder="Secure password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Register</button>
+            </form>
+            <p class="form-footer">Already a registered voter? <a href="#" onclick="navigate('login')">Login here</a></p>
+        </section>
+
+        <!-- ================= LOGIN SECTION ================= -->
+        <section id="login" class="view-section glass-panel">
+            <h2>Voter Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Voter ID</label>
+                    <input type="text" id="loginId" placeholder="Enter your valid Voter ID" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Secure Login</button>
+            </form>
+            <p id="loginError" class="error-text hidden">Invalid Credentials. Try again.</p>
+        </section>
+
+        <!-- ================= VOTING DASHBOARD ================= -->
+        <section id="dashboard" class="view-section glass-panel">
+            <div class="dashboard-header">
+                <h2>Cast Your Vote</h2>
+                <p>Welcome, <strong id="voterNameDisplay">Voter</strong>. Select your preferred candidate.</p>
+            </div>
+            <div class="parties-grid">
+                <!-- Party 1 -->
+                <div class="party-card">
+                    <div class="party-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">🪷</div>
+                    <h3>BJP</h3>
+                    <p>Development & Progress</p>
+                    <button class="btn btn-vote" onclick="castVote('BJP')">Vote BJP</button>
+                </div>
+                <!-- Party 2 -->
+                <div class="party-card">
+                    <div class="party-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">✋</div>
+                    <h3>Congress</h3>
+                    <p>Change & Unity</p>
+                    <button class="btn btn-vote" onclick="castVote('Congress')">Vote Congress</button>
+                </div>
+                <!-- Party 3 -->
+                <div class="party-card">
+                    <div class="party-icon" style="background: linear-gradient(135deg, #10b981, #059669);">🧹</div>
+                    <h3>AAP</h3>
+                    <p>Honesty & Transparency</p>
+                    <button class="btn btn-vote" onclick="castVote('AAP')">Vote AAP</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SUCCESS SECTION ================= -->
+        <section id="success" class="view-section glass-panel text-center">
+            <div class="success-icon">✅</div>
+            <h2>Vote Recorded!</h2>
+            <p>Thank you for participating in the digital election process.</p>
+            <button class="btn btn-secondary mt-4" onclick="logout()">Sign Out</button>
+        </section>
+
+        <!-- ================= ADMIN SECTION ================= -->
+        <section id="admin" class="view-section glass-panel">
+            <h2>Admin Dashboard</h2>
+            <!-- Admin Login Sub-view -->
+            <div id="adminLoginView">
+                <form onsubmit="handleAdminLogin(event)">
+                    <p>Authorized personnel only.</p>
+                    <div class="input-group">
+                        <input type="password" id="adminPass" placeholder="Admin Password (admin123)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Access Dashboard</button>
+                </form>
+                <p id="adminError" class="error-text hidden">Incorrect admin password.</p>
+            </div>
+            <!-- Admin Results Sub-view -->
+            <div id="adminResultsView" class="hidden">
+                <div class="results-container">
+                    <div class="result-row">
+                        <span>BJP</span>
+                        <div class="progress-bar"><div class="fill" id="barBJP" style="width: 0%; background: #ea580c;"></div></div>
+                        <span class="count" id="countBJP">0</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Congress</span>
+                        <div class="progress-bar"><div class="fill" id="barCongress" style="width: 0%; background: #0284c7;"></div></div>
+                        <span class="count" id="countCongress">0</span>
+                    </div>
+                    <div class="result-row">
+                        <span>AAP</span>
+                        <div class="progress-bar"><div class="fill" id="barAAP" style="width: 0%; background: #059669;"></div></div>
+                        <span class="count" id="countAAP">0</span>
+                    </div>
+                </div>
+                <div class="winner-announcement" id="winnerBox">
+                    Current Leader: <strong id="leaderName">None</strong>
+                </div>
+                <button class="btn btn-secondary mt-4 full-width" onclick="navigate('home'); resetAdmin()">Close Admin</button>
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
